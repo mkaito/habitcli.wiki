@@ -33,10 +33,24 @@ I'll be pasting links here.
 * [jsmn](http://zserge.com/jsmn.html) (pronounced like 'jasmine') is a
 	minimalistic JSON parser in C. It can be easily integrated into the
 	resource-limited projects or embedded systems.
+* Alternatives include
+  [json-glib](https://wiki.gnome.org/action/show/Projects/JsonGlib?action=show&redirect=JsonGlib),
+  and [json-c](https://github.com/json-c/json-c).
 
 * [libcurl](http://curl.haxx.se/libcurl/c/) - client-side URL transfers.
 	Tutorial available
 	[here](http://curl.haxx.se/libcurl/c/libcurl-tutorial.html).
+
+## Reference
+
+* There's an API wrapper library for Javascript
+  [here](https://www.npmjs.com/package/habitrpg-api). Might be worth
+  checking.
+
+* Ditto for a
+  [Perl lib](http://search.cpan.org/~pjf/WebService-HabitRPG-0.22/lib/WebService/HabitRPG.pm).
+
+* Ditto for a [.NET lib](https://github.com/marska/habitrpg-api-dotnet-client)
 
 ## Testing
 
@@ -49,3 +63,38 @@ I'll be pasting links here.
 	assertion failures and code errors that cause segmentation faults or other
 	signals can be caught. Test results are reportable in the following: Subunit,
 	TAP, XML, and a generic logging format.
+
+## Development notes
+
+### libcurl
+
+#### Getting started
+
+It appears that `libcurl` is the de-facto standard HTTP/networking library for
+C.
+
+You can use `curl-config --clflags` to find appropriate compiler flags, and
+`curl-config --libs` for linker flags.
+
+Initialize curl *once* per program lifetime with a call to
+`curl_global_init()`, which takes a bitmask parameter to specify what exactly
+to initialize. `CURL_GLOBAL_ALL` should be a good default. `CURL_GLOBAL_WIN32`
+should be used for, guess, windows, and `CURL_GLOBAL_SSL` if you plan to use
+SSL.
+
+`curl_easy_perform()` can detect whether `curl_global_init()` has not been
+called, and call it itself with a guessed bitmask. Relying on this is
+considered bad style.
+
+When you're done with curl, call `curl_global_cleanup()`.
+
+Repeated calls to init or cleanup should be avoided.
+
+#### Interfaces
+
+libcurl provides two interfaces: the easy interface and the multi interface.
+
+The easy interface is, as the name implies, pretty simple. It's a blocking
+single-call interface.
+
+The multi interface can do multiple asynchronous requests at a time.

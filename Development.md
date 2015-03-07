@@ -64,6 +64,8 @@ I'll be pasting links here.
 	signals can be caught. Test results are reportable in the following: Subunit,
 	TAP, XML, and a generic logging format.
 
+* <http://eradman.com/posts/tdd-in-c.html>
+
 ## Development notes
 
 ### libcurl
